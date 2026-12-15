@@ -40,4 +40,9 @@ TELEMETRY SENSOR_KIT OLED LITTLE_ENDIAN "OLED Packet with Temperature and Humidi
     LIMITS DEFAULT 3 ENABLED 15 20 26 27 22 25
   APPEND_ITEM    HUMIDITY 16      INT        "Humidity Reading"
     UNITS Percent %
-  
+
+TELEMETRY SENSOR_KIT POTENTIOMETER LITTLE_ENDIAN "Potentiometer Packet with Position Value"
+  # Keyword      Name     BitSize Type   ID  Description
+  APPEND_ID_ITEM ID       8       UINT   6   "Identifier"
+  APPEND_ITEM    POSITION 16      UINT       "Potentiometer Reading"
+    UNITS Percent %
