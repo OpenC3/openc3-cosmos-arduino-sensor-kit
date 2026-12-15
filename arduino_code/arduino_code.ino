@@ -35,7 +35,7 @@ int buttonState = LOW;       // Debounced level
 int lastButtonReading = LOW; // Raw level from the previous pass
 unsigned long lastButtonChange = 0;
 
-// Screen mode, flipped by each button press
+// Screen mode, flipped by each button press or TOGGLE_SCREEN command
 const uint8_t SCREEN_READINGS = 0; // Temperature and humidity text
 const uint8_t SCREEN_GRAPH = 1;    // Potentiometer graph
 uint8_t screenMode = SCREEN_READINGS;
@@ -355,6 +355,18 @@ void sendOLEDTelemetry() {
   Serial.write(buffer, OLED_PAYLOAD_LEN);
 }
 
+// Switches between the two screens, for both the button and the COSMOS command
+void toggleScreen() {
+  screenMode = (screenMode == SCREEN_READINGS) ? SCREEN_GRAPH : SCREEN_READINGS;
+  Oled.clearDisplay(); // Remove what the previous mode drew
+  if (screenMode == SCREEN_READINGS) {
+    drawTextScreen();
+  } else {
+    drawGraphTitle();
+    graphRow = GRAPH_TOP_ROW; // Start drawing the graph
+  }
+}
+
 void receiveCommands() {
   while (Serial.available() >= 3) {
     if (Serial.read() == START_BYTE) {
@@ -375,6 +387,9 @@ void receiveCommands() {
           } else {
             tone(BUZZER, 85);
           }
+          break;
+        case 0x03:
+          toggleScreen(); // arg is not used
           break;
         default:
           continue;
@@ -397,14 +412,7 @@ void checkButton() {
     buttonState = reading;
     // Act on the press only, not on the release
     if (buttonState == HIGH) {
-      screenMode = (screenMode == SCREEN_READINGS) ? SCREEN_GRAPH : SCREEN_READINGS;
-      Oled.clearDisplay(); // Remove what the previous mode drew
-      if(screenMode == SCREEN_READINGS) {
-        drawTextScreen();
-      } else {
-        drawGraphTitle();
-        graphRow = GRAPH_TOP_ROW; // Start drawing the graph
-      }
+      toggleScreen();
     }
   }
 }
