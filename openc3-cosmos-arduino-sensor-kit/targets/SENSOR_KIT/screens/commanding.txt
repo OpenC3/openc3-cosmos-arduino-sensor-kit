@@ -19,3 +19,11 @@ VERTICALBOX "Buzzer Control"
   END
 END
 SETTING BACKCOLOR 185 163 163
+
+VERTICALBOX "OLED Control"
+  LABEL "Switch the OLED between the readings and graph screens"
+  HORIZONTAL
+    BUTTON 'Toggle Screen' 'api.cmd("SENSOR_KIT TOGGLE_SCREEN")'
+  END
+END
+SETTING BACKCOLOR 163 163 185

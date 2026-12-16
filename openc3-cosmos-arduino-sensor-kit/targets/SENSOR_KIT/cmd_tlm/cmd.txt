@@ -7,3 +7,8 @@ COMMAND SENSOR_KIT TRIGGER_BUZZER LITTLE_ENDIAN "Trigger Buzzer"
   PARAMETER SYNC  0  8 INT 0x11 0x11 0x11 "Sync Pattern"
   ID_PARAMETER ID 8  8 INT 2 2 2 "Buzzer Command Identifier" 
   PARAMETER STATE 16 8 INT 0 1 0 "Buzzer state (0=OFF, 1=ON)" LITTLE_ENDIAN
+
+COMMAND SENSOR_KIT TOGGLE_SCREEN LITTLE_ENDIAN "Toggle the OLED between the readings and graph screens"
+  PARAMETER SYNC  0  8 INT 0x11 0x11 0x11 "Sync Pattern"
+  ID_PARAMETER ID 8  8 INT 3 3 3 "Toggle Screen Command Identifier"
+  PARAMETER UNUSED 16 8 INT 0 0 0 "Not used, the Arduino expects 3 byte commands"
