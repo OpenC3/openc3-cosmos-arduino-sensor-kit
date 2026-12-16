@@ -9,7 +9,7 @@ COSMOS Plugin to speak to the Arduino Sensor Kit
 ## Installing into OpenC3 COSMOS
 
 1. Go to the OpenC3 Admin Tool, Plugins Tab
-1. Click the install button and choose your plugin.gem file
+1. Click the install button and choose the plugin .gem file (download it from the [Releases](https://github.com/OpenC3/openc3-cosmos-arduino-sensor-kit/releases) page)
 1. Fill out plugin parameters
 1. Click Install
 
