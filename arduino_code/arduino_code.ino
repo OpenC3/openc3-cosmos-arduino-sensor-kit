@@ -74,6 +74,7 @@ void setup() {
   digitalWrite(LED, LOW);
   Oled.begin();
   Oled.setFlipMode(true); // Sets the rotation of the screen
+  drawReadingsNote();
   lastSendTime = millis();
   lastSampleTime = lastSendTime;
 }
@@ -285,12 +286,22 @@ void drawTextScreen() {
   humidity_line[OLED_COLUMNS] = '\0';
 
 
-  Oled.setFont(u8x8_font_chroma48medium8_r);
-  Oled.setCursor(0, 0);      // Set the Coordinates for the first line
-  Oled.print(temp_line);     // Print the temp
-  Oled.setCursor(0, 2);     // Set the Coordinates for the second line
-  Oled.print(humidity_line); // Print the humidity
-  Oled.refreshDisplay();     // Update the Display
+  // Bold and double height (two rows per line) so the readings stand out
+  Oled.setFont(u8x8_font_victoriabold8_r);
+  Oled.draw1x2String(0, 0, temp_line);     // Rows 0 and 1
+  Oled.draw1x2String(0, 3, humidity_line); // Rows 3 and 4
+  Oled.refreshDisplay();                   // Update the Display
+}
+
+// Draws the note at the bottom of the readings screen, in a smaller and thinner
+// font than the readings. drawTextScreen() never touches these rows, so this
+// only needs to run when that screen first appears.
+void drawReadingsNote() {
+  Oled.setFont(u8x8_font_5x7_r);
+  Oled.setCursor(0, 6);
+  Oled.print(F("Press button to"));
+  Oled.setCursor(1, 7);
+  Oled.print(F("toggle screen"));
 }
 
 // Draws the title above the graph. drawGraphRow() never touches this row, so it
@@ -361,6 +372,7 @@ void toggleScreen() {
   Oled.clearDisplay(); // Remove what the previous mode drew
   if (screenMode == SCREEN_READINGS) {
     drawTextScreen();
+    drawReadingsNote();
   } else {
     drawGraphTitle();
     graphRow = GRAPH_TOP_ROW; // Start drawing the graph
